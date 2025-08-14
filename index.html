@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Generate QR Code</title>
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>QR Code make by Lĩnh</h2>
+        <div class="form-group">
+            <label>URL</label>
+            <input type="text" id="urlInput" placeholder="Ví dụ: https://example.com">
+        </div>
+        <div class="form-group">
+            <label>Chọn màu</label>
+            <div class="color-pickers">
+                <label>Màu mã QR:</label>
+                <input type="color" id="gradientColor1" value="#000000" title="Màu 1">
+                <label>Màu nền:</label>
+                <input type="color" id="gradientColor2" value="#ff0000" title="Màu 2">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Kiểu Gradient</label>
+            <select id="gradientType">
+                <option value="none">None (Mặc định)</option>
+                <option value="linear">Linear</option>
+                <option value="radial">Radial</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Kiểu mắt (Eye Shape)</label>
+            <select id="eyeShape">
+                <option value="square">Square</option>
+                <option value="dot">Dot</option>
+                <option value="extra-rounded">Extra-rounded</option>
+            </select>
+        </div>
+        <div class="form-group range-group">
+            <label>Kích thước</label>
+            <input type="range" id="size" min="200" max="500" value="300">
+            <span id="sizeValue">300px</span>
+        </div>
+        <div class="form-group">
+            <label>Logo (tùy chọn)</label>
+            <input type="file" id="logo" accept="image/*">
+        </div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+            <button id="generateBtn">Tạo QR</button>
+            <button id="downloadPngBtn">Tải PNG</button>
+        </div>
+        <div id="qr"></div>
+        <h3>Lịch sử URL</h3>
+        <div id="history"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
